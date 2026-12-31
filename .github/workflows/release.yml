@@ -220,5 +220,5 @@ jobs:
           gh release create "$GITHUB_REF_NAME" dist/* \
             --repo "$GITHUB_REPOSITORY" \
             --draft \
-            --title "YourFlix $version" \
+            --title "Solacium $version" \
             "${notes[@]}" --generate-notes

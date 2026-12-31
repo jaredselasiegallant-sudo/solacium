@@ -1,7 +1,7 @@
 # Solacium
 
-Solacium is a fork of [YourFlix](https://github.com/itsfoss/yourflix) by It’s FOSS.
-A media server style interface for the movies and TV shows already on your computer, without the media server.
+Solacium is a fork of [YourFlix](https://github.com/itsfoss/yourflix) by It's FOSS.
+It brings your local movies, TV shows and music into one desktop library, can launch your installed Steam games, and lets you discover titles through TMDB.
 
 ![Solacium home screen](docs/screenshots/home.jpg)
 
@@ -11,11 +11,27 @@ Jellyfin, Plex and Emby give your video collection a lovely interface with poste
 
 That makes sense if you stream to your TV and phone from a homelab. Not everyone wants that. Sometimes you just want to enjoy the movies and shows sitting on your own disk.
 
-Solacium is a regular desktop app. Point it at your folders and it shows your collection with posters, cast and ratings, and plays videos right inside the app. There's no server, no account, and nothing running in the background once you close it.
+Solacium is a regular desktop app. Point it at your folders and it shows your movies and shows with posters, cast and ratings, and plays videos right inside the app. You can also browse local music, launch Steam games and discover titles on TMDB. There's no server, no account, and nothing running in the background once you close it.
 
 > Solacium is in early development. It's made for Linux first, and there's an experimental Windows build.
 
 ## Features
+
+The apps menu on Home opens three additional sections.
+
+- **Music** remembers one folder and groups tracks by `Artist/Album/Track`. For singles at the folder root, use `Artist - Title`. Select the heart to save a track in Liked songs. Use the track menu to play it next or append it to the queue. Playback supports shuffle, repeat one or all, speed controls, audio details and a sleep timer. Music keeps playing while you browse. Select the track on Home to return to Music. Starting a video pauses music.
+- **Games** finds Steam libraries and launches installed titles through Steam. For a custom installation, select a folder containing `steamapps`.
+- **Discover** browses popular movies and shows or searches TMDB. Matching TMDB IDs open your local title. Other results link to TMDB. This section requires internet access and a configured TMDB key.
+
+### Music controls
+
+Open the player’s three-dot menu to adjust the five-band equalizer or enable crossfade for automatic track changes. These controls last for the session. Crossfade defaults to off, allows up to 12 seconds and skips repeat-one and end-of-track sleep timers.
+
+Select Lyrics to read a timed UTF-8 file beside the audio file, such as `Song.lrc` for `Song.flac`. Select a line to seek. Lyrics are read locally.
+
+The track menu can open a YouTube Music search in your browser. Only selecting that action sends the track title and artist to YouTube Music. Playback there is separate from Solacium.
+
+### Video library
 
 - Add any number of library folders from inside the app
 - Movies and TV shows are recognised from file and folder names (`Movie Name (2010).mkv`, `Show/Season 1/Show.S01E02.mkv`, `1x02` and so on)
@@ -52,9 +68,9 @@ TV shows list their episodes with thumbnails, summaries and what you've already 
 
 ![Episode list](docs/screenshots/episodes.jpg)
 
-## Installing upstream YourFlix
+## Installing Solacium
 
-These downloads install the original YourFlix. To run Solacium, [build from source](docs/building.md). Download upstream releases from the [Releases page](https://github.com/itsfoss/yourflix/releases).
+Download Solacium packages from this repository's [Releases page](https://github.com/jaredselasiegallant-sudo/solacium/releases). Release assets keep the legacy YourFlix filenames and install identifiers.
 
 ### Ubuntu, Debian and their derivatives
 
@@ -64,7 +80,7 @@ Download the `.deb` file and install it:
 sudo apt install ./yourflix_*_amd64.deb
 ```
 
-It works on Ubuntu 24.04 and newer, Debian 13 and newer, and distributions based on them, like Linux Mint 22 and Pop!_OS 24.04. YourFlix then shows up in your app menu, and it tells you when a new version is out.
+It works on Ubuntu 24.04 and newer, Debian 13 and newer, and distributions based on them, like Linux Mint 22 and Pop!_OS 24.04. Solacium then shows up in your app menu. If the package did not configure the APT repository, install newer `.deb` files from the Releases page.
 
 ### AppImage, for any recent distribution
 
@@ -79,7 +95,7 @@ It needs glibc 2.38 or newer, which means Ubuntu 24.04, Debian 13, Fedora 39 or 
 
 ### Tarball, with your system's mpv
 
-Download the `.tar.xz` file. This version of YourFlix uses your system's mpv library to play videos, so install mpv from your distribution's packages first. Then extract the archive and run the installer:
+Download the `.tar.xz` file. This Solacium build uses your system's mpv library to play videos, so install mpv from your distribution's packages first. Then extract the archive and run the installer:
 
 ```bash
 tar -xJf yourflix-*-linux-x64.tar.xz
@@ -87,13 +103,13 @@ cd yourflix-*-linux-x64
 ./install.sh
 ```
 
-This installs YourFlix in your home directory with an app menu entry, no root needed. YourFlix tells you when a new version is out. To update, run `install.sh` from the newer download. To remove it, run `./install.sh --uninstall`.
+This installs Solacium in your home directory with an app menu entry, no root needed. To update, run `install.sh` from the newer download. To remove it, run `./install.sh --uninstall`.
 
 ### Windows (experimental)
 
 Download the `-windows-x64-setup.exe` installer, or the `.zip` for a portable copy. You don't need to install mpv.
 
-The Windows build is new, so expect bugs. The installer isn't signed, so Windows SmartScreen warns you about it: click **More info**, then **Run anyway**. If something doesn't work, please [open an issue](https://github.com/itsfoss/yourflix/issues).
+The Windows build is experimental. The installer isn't signed, so Windows SmartScreen warns you about it: click **More info**, then **Run anyway**. If something doesn't work, please [open an issue](https://github.com/jaredselasiegallant-sudo/solacium/issues).
 
 Each release also has a `SHA256SUMS` file if you want to verify your download.
 
@@ -144,13 +160,13 @@ These are ideas, not promises. Some may never happen.
 - Import and export of your library data and watch progress
 - A maintenance check that removes unused thumbnail images and gets the disk space back
 
-Have an idea or found a bug? [Open an issue](https://github.com/itsfoss/yourflix/issues) or use the [It's FOSS contact form](https://itsfoss.com/contact-us/).
+Have an idea or found a bug in Solacium? [Open an issue](https://github.com/jaredselasiegallant-sudo/solacium/issues). For the original YourFlix project, use the [It's FOSS contact form](https://itsfoss.com/contact-us/).
 
 ## Made with AI assistance
 
-YourFlix was developed with the help of AI coding tools. It's young software, so expect some rough edges. Bug reports are welcome.
+The original YourFlix project was developed with the help of AI coding tools. Solacium is in early development, so expect some rough edges. Bug reports are welcome.
 
-## Support YourFlix
+## Support upstream YourFlix
 
 YourFlix is free and open source. If you enjoy it, you can support our work with a donation on [Ko-fi](https://ko-fi.com/itsfoss).
 

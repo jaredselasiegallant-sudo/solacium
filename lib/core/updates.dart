@@ -33,8 +33,8 @@ class Updates {
   /// Empty in development builds, which never check.
   static const currentVersion = String.fromEnvironment('APP_VERSION');
 
-  static const releasesPage = 'https://github.com/itsfoss/yourflix/releases';
-  static const _latestApi = 'https://api.github.com/repos/itsfoss/yourflix/releases/latest';
+  static const releasesPage = 'https://github.com/jaredselasiegallant-sudo/solacium/releases';
+  static const _latestApi = 'https://api.github.com/repos/jaredselasiegallant-sudo/solacium/releases/latest';
   static const aptSourceFile = '/etc/apt/sources.list.d/yourflix.sources';
 
   static String releasePage(String version) => '$releasesPage/tag/v$version';
@@ -66,7 +66,7 @@ class Updates {
     try {
       final res = await http.get(Uri.parse(_latestApi), headers: {
         'Accept': 'application/vnd.github+json',
-        'User-Agent': 'YourFlix/$currentVersion',
+        'User-Agent': 'Solacium/$currentVersion',
       }).timeout(const Duration(seconds: 15));
       if (res.statusCode != 200) return null;
       final tag = (jsonDecode(res.body) as Map<String, dynamic>)['tag_name'] as String?;

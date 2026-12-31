@@ -176,7 +176,12 @@ void openDetails(BuildContext context, LibraryItem item) {
   ));
 }
 
-void openPlayer(BuildContext context, PlayTarget target, {bool fromStart = false}) {
+Future<void> openPlayer(BuildContext context, PlayTarget target, {bool fromStart = false}) async {
+  final music = LibraryScope.read(context).music;
+  if (music.player != null) {
+    await music.pauseForVideo();
+    if (!context.mounted) return;
+  }
   LibraryScope.read(context).removeQueued(target.path);
   Navigator.of(context).push(MaterialPageRoute(builder: (_) => PlayerPage(target: target, fromStart: fromStart)));
 }

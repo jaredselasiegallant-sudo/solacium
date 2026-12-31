@@ -7,7 +7,10 @@ import '../core/models.dart';
 import '../core/tmdb.dart';
 import '../core/updates.dart';
 import 'genres_page.dart';
+import 'discover_page.dart';
+import 'entertainment_page.dart';
 import 'history_page.dart';
+import 'music_controls.dart';
 import 'queue_page.dart';
 import 'settings_page.dart';
 import 'theme.dart';
@@ -96,6 +99,9 @@ class _HomePageState extends State<HomePage> {
     }
 
     return Scaffold(
+      bottomNavigationBar: MusicControls(lib.music, onExpand: () {
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EntertainmentPage(music: true)));
+      }),
       body: Stack(children: [
         Positioned.fill(child: body),
         Positioned(left: 0, right: 0, top: 0, child: _topBar(lib.status)),
@@ -163,25 +169,29 @@ class _HomePageState extends State<HomePage> {
       child: Row(children: [
         const Text('SOLACIUM',
             style: TextStyle(color: YF.accent, fontSize: 28, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
-        const Spacer(),
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          width: _searching ? 280 : 0,
-          child: _searching
-              ? TextField(
-                  controller: _searchCtl,
-                  autofocus: true,
-                  onChanged: (v) => setState(() => _query = v.trim()),
-                  decoration: InputDecoration(
-                    hintText: 'Titles, people, genres',
-                    isDense: true,
-                    filled: true,
-                    fillColor: const Color(0xCC000000),
-                    prefixIcon: const Icon(Icons.search, size: 20),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(4)),
-                  ),
-                )
-              : null,
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              width: _searching ? 280 : 0,
+              child: _searching
+                  ? TextField(
+                      controller: _searchCtl,
+                      autofocus: true,
+                      onChanged: (v) => setState(() => _query = v.trim()),
+                      decoration: InputDecoration(
+                        hintText: 'Titles, people, genres',
+                        isDense: true,
+                        filled: true,
+                        fillColor: const Color(0xCC000000),
+                        prefixIcon: const Icon(Icons.search, size: 20),
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(4)),
+                      ),
+                    )
+                  : null,
+            ),
+          ),
         ),
         IconButton(
           tooltip: _searching ? 'Close search' : 'Search',
@@ -193,6 +203,20 @@ class _HomePageState extends State<HomePage> {
               _query = '';
             }
           }),
+        ),
+        PopupMenuButton<Widget>(
+          tooltip: 'Music, Games and Discover',
+          icon: const Icon(Icons.apps),
+          color: YF.surface,
+          onSelected: (page) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => page)),
+          itemBuilder: (_) => const [
+            PopupMenuItem(value: EntertainmentPage(music: true),
+                child: ListTile(leading: Icon(Icons.music_note), title: Text('Music'))),
+            PopupMenuItem(value: EntertainmentPage(music: false),
+                child: ListTile(leading: Icon(Icons.sports_esports_outlined), title: Text('Games'))),
+            PopupMenuItem(value: DiscoverPage(),
+                child: ListTile(leading: Icon(Icons.explore_outlined), title: Text('Discover'))),
+          ],
         ),
         if (LibraryScope.of(context).hasQueue)
           IconButton(
@@ -515,7 +539,7 @@ class _UpdateBanner extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('Upstream YourFlix $version is available', style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text('Solacium $version is available', style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
                 Text('You have ${Updates.currentVersion}. ${howTo(kind)}',
                     style: const TextStyle(color: YF.textDim, height: 1.4)),

@@ -533,7 +533,7 @@ class _UpdatesSectionState extends State<UpdatesSection> {
       _result = latest == null
           ? "Couldn't reach GitHub. Check your internet connection and try again."
           : Updates.isNewer(latest, Updates.currentVersion)
-              ? 'Upstream YourFlix $latest is available. ${_howTo()}'
+              ? 'Solacium $latest is available. ${_howTo()}'
               : "You're on the latest version.";
     });
   }

@@ -149,6 +149,13 @@ class Tmdb implements MetadataSource {
     return _results(hits, kind);
   }
 
+  Future<List<SearchResult>> popular(MediaKind kind) async {
+    final data = await _get(kind == MediaKind.movie ? '/movie/popular' : '/tv/popular');
+    return _results((data['results'] as List).cast<Map<String, dynamic>>(), kind);
+  }
+
+  void close() => _client.close();
+
   Future<List<Map<String, dynamic>>> _searchJson(String query, MediaKind kind, {int? year, String? language}) async {
     final isMovie = kind == MediaKind.movie;
     final json = await _get(isMovie ? '/search/movie' : '/search/tv', {

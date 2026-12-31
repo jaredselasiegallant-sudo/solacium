@@ -15,6 +15,9 @@ class AppConfig {
   /// The source the user picked. IMDb only takes effect with an OMDb key.
   MetaSource preferredSource;
   List<String> libraries;
+  String musicFolder;
+  final Set<String> likedSongs;
+  String steamFolder;
 
   /// Language for details from TMDB. The interface itself is in English.
   String language;
@@ -35,6 +38,9 @@ class AppConfig {
     this.omdbKey = '',
     this.preferredSource = MetaSource.tmdb,
     List<String>? libraries,
+    this.musicFolder = '',
+    Set<String>? likedSongs,
+    this.steamFolder = '',
     this.language = defaultLanguage,
     this.subtitleLanguage = 'en,eng',
     this.checkUpdates = true,
@@ -42,7 +48,8 @@ class AppConfig {
     this.latestVersion = '',
     this.skippedVersion = '',
   })
-      : libraries = libraries ?? [];
+      : likedSongs = likedSongs ?? {},
+        libraries = libraries ?? [];
 
   /// TMDB key compiled into the app with --dart-define=TMDB_KEY=…, the way Jellyfin
   /// ships one. Empty in builds made without it. The user's own key, if set, wins.
@@ -71,6 +78,9 @@ class AppConfig {
         tmdbKey: json['tmdbKey'] as String? ?? '',
         omdbKey: json['omdbKey'] as String? ?? '',
         preferredSource: MetaSource.parse(json['preferredSource'] as String?),
+        likedSongs: (json['likedSongs'] as List? ?? []).whereType<String>().toSet(),
+        musicFolder: json['musicFolder'] as String? ?? '',
+        steamFolder: json['steamFolder'] as String? ?? '',
         libraries: (json['libraries'] as List?)?.cast<String>() ?? [],
         language: json['language'] as String? ?? defaultLanguage,
         subtitleLanguage: subtitleLanguages.containsKey(json['subtitleLanguage'])
@@ -85,7 +95,15 @@ class AppConfig {
     }
   }
 
-  Future<void> save() async {
+  Future<void> _pending = Future.value();
+
+  Future<void> save() {
+    final write = _pending.then((_) => _save());
+    _pending = write.catchError((Object _) {});
+    return write;
+  }
+
+  Future<void> _save() async {
     final file = File(AppPaths.configFile);
     await file.parent.create(recursive: true);
     final json = const JsonEncoder.withIndent('  ').convert({
@@ -93,6 +111,9 @@ class AppConfig {
       'omdbKey': omdbKey,
       'preferredSource': preferredSource.name,
       'libraries': libraries,
+      'musicFolder': musicFolder,
+      'likedSongs': likedSongs.toList(),
+      'steamFolder': steamFolder,
       'language': language,
       'subtitleLanguage': subtitleLanguage,
       'checkUpdates': checkUpdates,

@@ -10,6 +10,7 @@ import 'filename_parser.dart';
 import 'image_cache.dart';
 import 'metadata_source.dart';
 import 'models.dart';
+import 'music_session.dart';
 import 'omdb.dart';
 import 'paths.dart';
 import 'tmdb.dart';
@@ -49,6 +50,14 @@ enum Shelf {
 
 /// App state: config, the scanned library, metadata matching and watch progress.
 class Library extends ChangeNotifier {
+  final music = MusicSession();
+
+  @override
+  void dispose() {
+    music.dispose();
+    super.dispose();
+  }
+
   Library({String? shelfPath}) : _shelfPath = shelfPath ?? p.join(AppPaths.dataDir, 'solacium-lists.json');
 
   final String _shelfPath;
