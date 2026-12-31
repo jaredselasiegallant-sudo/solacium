@@ -145,6 +145,12 @@ class _DetailsPageState extends State<DetailsPage> {
             (lib.progress[item.moviePath]?.finished ?? false) ? 'Watched' : 'Mark Watched',
             () => lib.setWatched(item.moviePath!, !(lib.progress[item.moviePath]?.finished ?? false)),
           ),
+        if (target != null)
+          _SecondaryButton(
+            lib.isQueued(target.path) ? Icons.playlist_remove : Icons.playlist_add,
+            lib.isQueued(target.path) ? 'Remove from queue' : 'Add to queue',
+            () => lib.toggleQueued(target),
+          ),
         for (final shelf in Shelf.values) _shelfButton(lib, shelf),
         if (lib.source != null) _SecondaryButton(Icons.manage_search, 'Fix Match', () => _fixMatch(lib)),
       ]),
@@ -377,6 +383,11 @@ class _EpisodeTile extends StatelessWidget {
                         meta?.name.isNotEmpty == true ? meta!.name : 'Episode ${episode.episode}',
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                       ),
+                    ),
+                    IconButton(
+                      tooltip: lib.isQueued(episode.path) ? 'Remove from queue' : 'Add to queue',
+                      icon: Icon(lib.isQueued(episode.path) ? Icons.playlist_remove : Icons.playlist_add),
+                      onPressed: () => lib.toggleQueued(PlayTarget(item, episode.path, episode: episode, progress: prog)),
                     ),
                     if (prog?.finished ?? false) const Icon(Icons.check_circle, size: 18, color: YF.textDim),
                     if (meta?.runtime != null)

@@ -86,6 +86,37 @@ class Library extends ChangeNotifier {
     return edit;
   }
 
+  final _queue = <PlayTarget>[];
+  List<PlayTarget> get queue => List.unmodifiable(_queue);
+  bool get hasQueue => _queue.isNotEmpty;
+  bool isQueued(String path) => _queue.any((target) => target.path == path);
+
+  void removeQueued(String path) {
+    final index = _queue.indexWhere((target) => target.path == path);
+    if (index < 0) return;
+    _queue.removeAt(index);
+    notifyListeners();
+  }
+
+  void toggleQueued(PlayTarget target) {
+    if (isQueued(target.path)) return removeQueued(target.path);
+    _queue.add(target);
+    notifyListeners();
+  }
+
+  void moveQueued(int from, int to) {
+    if (from == to || from < 0 || to < 0 || from >= _queue.length || to >= _queue.length) return;
+    _queue.insert(to, _queue.removeAt(from));
+    notifyListeners();
+  }
+
+  PlayTarget? nextTarget(PlayTarget current) {
+    if (_queue.isNotEmpty) return _queue.first;
+    if (!current.item.isShow) return null;
+    final ep = nextEpisode(current.item, current.path);
+    return ep == null ? null : PlayTarget(current.item, ep.path, episode: ep, progress: progress[ep.path]);
+  }
+
   List<PlayTarget> get history {
     final entries = <PlayTarget>[];
     for (final item in items) {
@@ -300,6 +331,10 @@ class Library extends ChangeNotifier {
       show.sortEpisodes();
     }
     items = found.values.toList();
+    if (hasQueue) {
+      final paths = {for (final item in items) for (final path in item.allPaths) path};
+      _queue.removeWhere((target) => !paths.contains(target.path));
+    }
     scanning = false;
     _setStatus('');
     await _saveLibrary();

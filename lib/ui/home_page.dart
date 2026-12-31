@@ -8,6 +8,7 @@ import '../core/tmdb.dart';
 import '../core/updates.dart';
 import 'genres_page.dart';
 import 'history_page.dart';
+import 'queue_page.dart';
 import 'settings_page.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -193,6 +194,12 @@ class _HomePageState extends State<HomePage> {
             }
           }),
         ),
+        if (LibraryScope.of(context).hasQueue)
+          IconButton(
+            tooltip: 'Playback queue',
+            icon: const Icon(Icons.queue_play_next),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const QueuePage())),
+          ),
         IconButton(
           tooltip: 'Viewing history',
           icon: const Icon(Icons.history),

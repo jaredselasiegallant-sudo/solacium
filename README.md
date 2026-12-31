@@ -27,6 +27,7 @@ Solacium is a regular desktop app. Point it at your folders and it shows your co
 - Fix Match when a title is detected wrongly
 - See how much disk space Solacium's cache and data use, in Settings
 - Continue Watching, resume where you left off, and next-episode autoplay
+- Add movies or individual episodes to a playback queue. Open the queue from Home to reorder, remove or play items. The queue takes priority over next-episode autoplay and clears when the app closes.
 - Save movies and shows to Watchlist or Favorites from the details page. Each list appears on Home when it has titles.
 - Open Viewing history from the clock icon on Home to replay movies and individual episodes. History shows the latest progress per file, including titles marked watched.
 - Choose a preferred subtitle language in Settings for tracks with language tags.

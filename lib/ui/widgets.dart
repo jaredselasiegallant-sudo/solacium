@@ -177,6 +177,7 @@ void openDetails(BuildContext context, LibraryItem item) {
 }
 
 void openPlayer(BuildContext context, PlayTarget target, {bool fromStart = false}) {
+  LibraryScope.read(context).removeQueued(target.path);
   Navigator.of(context).push(MaterialPageRoute(builder: (_) => PlayerPage(target: target, fromStart: fromStart)));
 }
 

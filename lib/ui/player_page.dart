@@ -86,17 +86,23 @@ class _PlayerPageState extends State<PlayerPage> {
       if (!mounted) return t.cancel();
       if (_upNextSeconds! <= 1) {
         t.cancel();
-        _open(next);
+        _advance();
       } else {
         setState(() => _upNextSeconds = _upNextSeconds! - 1);
       }
     });
   }
 
-  PlayTarget? _nextTarget() {
-    if (!_current.item.isShow) return null;
-    final ep = _lib.nextEpisode(_current.item, _current.path);
-    return ep == null ? null : PlayTarget(_current.item, ep.path, episode: ep, progress: _lib.progress[ep.path]);
+  PlayTarget? _nextTarget() => _lib.nextTarget(_current);
+
+  void _advance() {
+    final next = _nextTarget();
+    if (next == null) {
+      _close();
+      return;
+    }
+    _lib.removeQueued(next.path);
+    _open(next);
   }
 
   Future<void> _close() async {
@@ -165,8 +171,7 @@ class _PlayerPageState extends State<PlayerPage> {
     } else if (k == LogicalKeyboardKey.keyF || k == LogicalKeyboardKey.f11) {
       _toggleFullscreen();
     } else if (k == LogicalKeyboardKey.keyN) {
-      final next = _nextTarget();
-      if (next != null) _open(next);
+      if (_nextTarget() != null) _advance();
     } else if (k == LogicalKeyboardKey.escape) {
       _fullscreen ? _toggleFullscreen() : _close();
     } else {
@@ -322,9 +327,9 @@ class _PlayerPageState extends State<PlayerPage> {
         const Spacer(),
         if (_nextTarget() != null)
           TextButton.icon(
-            onPressed: () => _open(_nextTarget()!),
+            onPressed: _advance,
             icon: const Icon(Icons.skip_next_rounded, color: Colors.white),
-            label: const Text('Next Episode', style: TextStyle(color: Colors.white)),
+            label: Text(_lib.hasQueue ? 'Next in queue' : 'Next Episode', style: const TextStyle(color: Colors.white)),
           ),
         _audioMenu(),
         _subtitleMenu(),
@@ -446,8 +451,13 @@ class _PlayerPageState extends State<PlayerPage> {
   Widget _upNext() {
     final next = _nextTarget();
     if (next == null) return const SizedBox.shrink();
-    final ep = next.episode!;
-    final name = next.item.meta?.episodes[ep.key]?.name;
+    final ep = next.episode;
+    final name = ep == null ? null : next.item.meta?.episodes[ep.key]?.name;
+    final label = [
+      if (_lib.hasQueue || ep == null) next.item.title,
+      ?ep?.code,
+      if (name != null && name.isNotEmpty) name,
+    ].join(' · ');
     return Positioned(
       right: 40,
       bottom: 120,
@@ -458,13 +468,13 @@ class _PlayerPageState extends State<PlayerPage> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           const Text('Up next', style: TextStyle(color: YF.textDim)),
           const SizedBox(height: 4),
-          Text(name == null || name.isEmpty ? ep.code : '${ep.code} · $name',
+          Text(label, maxLines: 2, overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
           const SizedBox(height: 14),
           Row(children: [
             FilledButton.icon(
               style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Colors.black),
-              onPressed: () => _open(next),
+              onPressed: _advance,
               icon: const Icon(Icons.play_arrow_rounded),
               label: Text('Play in $_upNextSeconds'),
             ),
