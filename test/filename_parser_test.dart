@@ -2,6 +2,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yourflix/core/filename_parser.dart';
 
 void main() {
+  test('episode-first releases in a shared folder use the series name', () {
+    final p = parseVideoPath('/TV Shows/[Group] S02E04 - Some Show 1080p.mkv');
+    expect(p.title, 'Some Show');
+    expect(p.season, 2);
+    expect(p.episode, 4);
+  });
+
+  test('tagged anime with a revision and checksum', () {
+    final p = parseVideoPath('/anime/[Group] Example Series - 012v2 [1080p] [ABC123].mkv');
+    expect(p.title, 'Example Series');
+    expect(p.episode, 12);
+    expect(parseVideoPath('/movies/Example - 12.mkv').isEpisode, isFalse);
+  });
+
+  test('non-Latin series names have distinct grouping keys', () {
+    expect(normalizeTitle('今日'), isNot(normalizeTitle('明日')));
+  });
+
   test('movie with underscores and no year', () {
     final p = parseVideoPath('/m/Scarlet_Street.avi');
     expect(p.title, 'Scarlet Street');

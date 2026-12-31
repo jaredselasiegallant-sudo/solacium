@@ -27,6 +27,9 @@ Solacium is a regular desktop app. Point it at your folders and it shows your co
 - Fix Match when a title is detected wrongly
 - See how much disk space Solacium's cache and data use, in Settings
 - Continue Watching, resume where you left off, and next-episode autoplay
+- Save movies and shows to Watchlist or Favorites from the details page. Each list appears on Home when it has titles.
+- Open Viewing history from the clock icon on Home to replay movies and individual episodes. History shows the latest progress per file, including titles marked watched.
+- Choose a preferred subtitle language in Settings for tracks with language tags.
 - Works offline once your library is loaded: details and images are cached on your computer
 - Built-in player using libmpv, with hardware decoding and support for almost any format
 - Subtitles: embedded tracks, `.srt`/`.ass`/`.vtt` files next to the video, or load one from a file; ASS styling is kept

@@ -102,6 +102,30 @@ class SettingsPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 36),
+            const _Section('Subtitles'),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: DropdownMenu<String>(
+                label: const Text('Preferred subtitle language'),
+                width: 320,
+                enableSearch: false,
+                requestFocusOnTap: false,
+                initialSelection: lib.config.subtitleLanguage,
+                dropdownMenuEntries: [
+                  for (final entry in subtitleLanguages.entries)
+                    DropdownMenuEntry(value: entry.key, label: entry.value),
+                ],
+                onSelected: (value) async {
+                  if (value == null) return;
+                  lib.config.subtitleLanguage = value;
+                  await lib.config.save();
+                },
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text('Applies when you open a video with language-tagged subtitle tracks.',
+                style: TextStyle(color: YF.textDim)),
+            const SizedBox(height: 24),
             const _Section('Storage'),
             const StorageSection(),
             const SizedBox(height: 36),

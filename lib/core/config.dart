@@ -18,6 +18,7 @@ class AppConfig {
 
   /// Language for details from TMDB. The interface itself is in English.
   String language;
+  String subtitleLanguage;
 
   /// Ask GitHub once a day whether a newer version is out.
   bool checkUpdates;
@@ -35,6 +36,7 @@ class AppConfig {
     this.preferredSource = MetaSource.tmdb,
     List<String>? libraries,
     this.language = defaultLanguage,
+    this.subtitleLanguage = 'en,eng',
     this.checkUpdates = true,
     this.lastUpdateCheck,
     this.latestVersion = '',
@@ -71,6 +73,8 @@ class AppConfig {
         preferredSource: MetaSource.parse(json['preferredSource'] as String?),
         libraries: (json['libraries'] as List?)?.cast<String>() ?? [],
         language: json['language'] as String? ?? defaultLanguage,
+        subtitleLanguage: subtitleLanguages.containsKey(json['subtitleLanguage'])
+            ? json['subtitleLanguage'] as String : 'en,eng',
         checkUpdates: json['checkUpdates'] as bool? ?? true,
         lastUpdateCheck: DateTime.tryParse(json['lastUpdateCheck'] as String? ?? ''),
         latestVersion: json['latestVersion'] as String? ?? '',
@@ -90,6 +94,7 @@ class AppConfig {
       'preferredSource': preferredSource.name,
       'libraries': libraries,
       'language': language,
+      'subtitleLanguage': subtitleLanguage,
       'checkUpdates': checkUpdates,
       if (lastUpdateCheck != null) 'lastUpdateCheck': lastUpdateCheck!.toIso8601String(),
       'latestVersion': latestVersion,

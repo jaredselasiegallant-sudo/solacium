@@ -62,7 +62,7 @@ class _PlayerPageState extends State<PlayerPage> {
     final native = player.platform;
     if (native is NativePlayer) {
       await native.setProperty('sub-auto', 'fuzzy');
-      await native.setProperty('slang', 'en,eng');
+      await native.setProperty('slang', _lib.config.subtitleLanguage);
     }
     final resume = !fromStart && (target.progress?.started ?? false);
     await player.open(Media(target.path, start: resume ? Duration(milliseconds: target.progress!.positionMs) : null));

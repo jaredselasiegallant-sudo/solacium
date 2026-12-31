@@ -14,6 +14,21 @@ const metadataLanguages = {
   'es-ES': 'Español (Spanish)',
 };
 
+/// Two- and three-letter tags used by external and embedded subtitle tracks.
+const subtitleLanguages = {
+  'en,eng': 'English',
+  'zh,zho,chi': 'Chinese',
+  'fr,fra,fre': 'French',
+  'de,deu,ger': 'German',
+  'it,ita': 'Italian',
+  'ja,jpn': 'Japanese',
+  'es,spa': 'Spanish',
+  'ko,kor': 'Korean',
+  'pt,por': 'Portuguese',
+  'ar,ara': 'Arabic',
+  'hi,hin': 'Hindi',
+};
+
 /// Where a title's details come from. TMDB is the default; IMDb data comes through
 /// OMDb, with the user's own key.
 enum MetaSource {

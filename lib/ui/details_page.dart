@@ -145,6 +145,7 @@ class _DetailsPageState extends State<DetailsPage> {
             (lib.progress[item.moviePath]?.finished ?? false) ? 'Watched' : 'Mark Watched',
             () => lib.setWatched(item.moviePath!, !(lib.progress[item.moviePath]?.finished ?? false)),
           ),
+        for (final shelf in Shelf.values) _shelfButton(lib, shelf),
         if (lib.source != null) _SecondaryButton(Icons.manage_search, 'Fix Match', () => _fixMatch(lib)),
       ]),
     ]);
@@ -153,6 +154,22 @@ class _DetailsPageState extends State<DetailsPage> {
   String _remaining(WatchProgress p) {
     final mins = ((p.durationMs - p.positionMs) / 60000).round();
     return mins >= 60 ? '${mins ~/ 60}h ${mins % 60}m' : '${mins}m';
+  }
+
+  Widget _shelfButton(Library lib, Shelf shelf) {
+    final saved = lib.containsTitle(shelf, item);
+    final icon = shelf == Shelf.favorites
+        ? (saved ? Icons.favorite : Icons.favorite_border)
+        : (saved ? Icons.bookmark : Icons.bookmark_border);
+    return _SecondaryButton(icon, saved ? 'In ${shelf.label}' : 'Add to ${shelf.label}', () async {
+      try {
+        await lib.toggleTitle(shelf, item);
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not save ${shelf.label}.')));
+        }
+      }
+    });
   }
 
   Widget _about() {

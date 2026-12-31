@@ -27,6 +27,7 @@ final _junk = RegExp(
   caseSensitive: false,
 );
 final _episode = RegExp(r'\b[Ss](\d{1,2})[ ._-]?[Ee](\d{1,3})\b|\b(\d{1,2})x(\d{2,3})\b');
+final _anime = RegExp(r'^(.+?)\s+[-–]\s+(\d{2,3})(?:v\d+)?$', caseSensitive: false);
 final _year = RegExp(r'[\(\[]?\b(19[2-9]\d|20[0-4]\d)\b[\)\]]?');
 final _seasonFolder = RegExp(r'^(season|series|s)[ ._-]?\d+$', caseSensitive: false);
 
@@ -47,9 +48,25 @@ ParsedName parseVideoPath(String path) {
     final season = int.parse(ep.group(1) ?? ep.group(3)!);
     final episode = int.parse(ep.group(2) ?? ep.group(4)!);
     var show = _stripYearAndJunk(base.substring(0, ep.start)).$1;
-    if (show.isEmpty) show = _showFromFolders(path);
+    if (show.isEmpty) {
+      show = _showFromFolders(path);
+      // In a shared TV folder the title may follow the episode number.
+      final folder = p.basename(p.dirname(path));
+      if (show.isEmpty || const {'tv', 'tv shows', 'shows', 'series', 'anime', 'videos', 'downloads'}
+          .contains(folder.toLowerCase())) {
+        final suffix = base.substring(ep.end).replaceFirst(RegExp(r'^[\s–-]+'), '');
+        final title = _stripYearAndJunk(suffix).$1;
+        if (title.isNotEmpty && !_junk.hasMatch(title)) show = title;
+      }
+    }
     final year = _year.firstMatch(base.substring(0, ep.start))?.group(1);
     return ParsedName(show, year: year == null ? null : int.parse(year), season: season, episode: episode);
+  }
+
+  // Require a release tag to avoid turning numbered movies into episodes.
+  final anime = _anime.firstMatch(base);
+  if (anime != null && p.basename(path).startsWith('[')) {
+    return ParsedName(anime.group(1)!, season: 1, episode: int.parse(anime.group(2)!));
   }
 
   final (title, year) = _stripYearAndJunk(base);
@@ -80,5 +97,9 @@ String _showFromFolders(String path) {
 }
 
 /// Lowercased title used to group episodes of the same show.
-String normalizeTitle(String title) =>
-    title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim();
+String normalizeTitle(String title) {
+  final lower = title.toLowerCase();
+  final legacy = lower.replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim();
+  // Keep existing IDs, but don't group every non-Latin title under "show:".
+  return legacy.isEmpty ? lower : legacy;
+}

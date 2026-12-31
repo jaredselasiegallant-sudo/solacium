@@ -7,6 +7,7 @@ import '../core/models.dart';
 import '../core/tmdb.dart';
 import '../core/updates.dart';
 import 'genres_page.dart';
+import 'history_page.dart';
 import 'settings_page.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -79,6 +80,9 @@ class _HomePageState extends State<HomePage> {
         if (cont.isNotEmpty)
           SliverToBoxAdapter(
               child: MediaRow(title: 'Continue Watching', height: 200, children: [for (final t in cont) ContinueCard(t)])),
+        for (final shelf in Shelf.values)
+          if (lib.titlesOn(shelf) case final saved when saved.isNotEmpty)
+            SliverToBoxAdapter(child: MediaRow(title: shelf.label, children: [for (final i in saved) PosterCard(i)])),
         if (recent.length > 6)
           SliverToBoxAdapter(child: MediaRow(title: 'Recently Added', children: [for (final i in recent) PosterCard(i)])),
         if (movies.isNotEmpty)
@@ -188,6 +192,11 @@ class _HomePageState extends State<HomePage> {
               _query = '';
             }
           }),
+        ),
+        IconButton(
+          tooltip: 'Viewing history',
+          icon: const Icon(Icons.history),
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HistoryPage())),
         ),
         IconButton(
           tooltip: 'Browse genres',

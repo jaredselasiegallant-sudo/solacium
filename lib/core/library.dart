@@ -39,8 +39,73 @@ Map<String, List<LibraryItem>> groupByGenre(Iterable<LibraryItem> items) {
   return out;
 }
 
+enum Shelf {
+  watchlist('Watchlist'),
+  favorites('Favorites');
+
+  final String label;
+  const Shelf(this.label);
+}
+
 /// App state: config, the scanned library, metadata matching and watch progress.
 class Library extends ChangeNotifier {
+  Library({String? shelfPath}) : _shelfPath = shelfPath ?? p.join(AppPaths.dataDir, 'solacium-lists.json');
+
+  final String _shelfPath;
+  final _saved = {for (final shelf in Shelf.values) shelf: <String>{}};
+  Future<void> _pending = Future.value();
+
+  Future<void> loadShelves() async {
+    final file = File(_shelfPath);
+    if (!await file.exists()) return;
+    final data = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+    for (final shelf in Shelf.values) {
+      _saved[shelf] = (data[shelf.name] as List? ?? []).whereType<String>().toSet();
+    }
+  }
+
+  bool containsTitle(Shelf shelf, LibraryItem item) => _saved[shelf]!.contains(item.id);
+
+  List<LibraryItem> titlesOn(Shelf shelf) {
+    final byId = {for (final item in items) item.id: item};
+    return [for (final id in _saved[shelf]!.toList().reversed) ?byId[id]];
+  }
+
+  // Serialize edits so rapid clicks cannot overwrite an earlier change.
+  Future<void> toggleTitle(Shelf shelf, LibraryItem item) {
+    final edit = _pending.then((_) async {
+      final ids = {..._saved[shelf]!};
+      if (!ids.remove(item.id)) ids.add(item.id);
+      await _writeJson(_shelfPath, {
+        for (final key in Shelf.values) key.name: (key == shelf ? ids : _saved[key]!).toList(),
+      });
+      _saved[shelf] = ids;
+      notifyListeners();
+    });
+    _pending = edit.catchError((Object _) {});
+    return edit;
+  }
+
+  List<PlayTarget> get history {
+    final entries = <PlayTarget>[];
+    for (final item in items) {
+      void add(String path, [EpisodeFile? episode]) {
+        final record = progress[path];
+        if (record != null && record.positionMs > 0) {
+          entries.add(PlayTarget(item, path, episode: episode, progress: record));
+        }
+      }
+      if (item.isShow) {
+        for (final episode in item.episodes) {
+          add(episode.path, episode);
+        }
+      } else if (item.moviePath != null) {
+        add(item.moviePath!);
+      }
+    }
+    return entries..sort((a, b) => b.progress!.updated.compareTo(a.progress!.updated));
+  }
+
   AppConfig config = AppConfig();
   List<LibraryItem> items = [];
   Map<String, WatchProgress> progress = {};
@@ -75,6 +140,11 @@ class Library extends ChangeNotifier {
 
   Future<void> load() async {
     config = await AppConfig.load();
+    try {
+      await loadShelves();
+    } catch (e) {
+      debugPrint('Failed to load saved lists: $e');
+    }
     try {
       final lib = File(AppPaths.libraryFile);
       if (await lib.exists()) {
@@ -520,5 +590,6 @@ class Library extends ChangeNotifier {
   Future<void> flush() async {
     _saveTimer?.cancel();
     await _saveProgress();
+    notifyListeners();
   }
 }
