@@ -10,9 +10,9 @@ On Windows, settings are in `%APPDATA%\YourFlix\config.json`, and the library in
 
 Settings -> Storage shows how much space each of these takes. It's measured in the background when you open Settings, so it doesn't slow anything down. Your video files aren't counted.
 
-Once your library is loaded, details and images are cached in these folders, so YourFlix works without an internet connection. Fetching details for new titles, Refresh all details and watching trailers need one.
+Once your library is loaded, details and images are cached in these folders, so Solacium works without an internet connection. Fetching details for new titles, Refresh all details and watching trailers need one.
 
-Uninstalling YourFlix keeps these folders. Delete them if you want to remove your library and settings too.
+Uninstalling Solacium keeps these folders. Delete them if you want to remove your library and settings too.
 
 ---
 

@@ -12,22 +12,22 @@ Future<void> main() async {
   MediaKit.ensureInitialized();
   final library = Library();
   await library.load();
-  runApp(YourFlixApp(library: library));
+  runApp(SolaciumApp(library: library));
   // Pick up files added or removed since last run.
   if (library.config.libraries.isNotEmpty) library.scan();
   library.checkForUpdates();
   SmokeRunner.run(library);
 }
 
-class YourFlixApp extends StatefulWidget {
+class SolaciumApp extends StatefulWidget {
   final Library library;
-  const YourFlixApp({super.key, required this.library});
+  const SolaciumApp({super.key, required this.library});
 
   @override
-  State<YourFlixApp> createState() => _YourFlixAppState();
+  State<SolaciumApp> createState() => _SolaciumAppState();
 }
 
-class _YourFlixAppState extends State<YourFlixApp> {
+class _SolaciumAppState extends State<SolaciumApp> {
   late bool _showWelcome = !widget.library.config.hasTmdbKey && widget.library.config.libraries.isEmpty;
 
   @override
@@ -37,7 +37,7 @@ class _YourFlixAppState extends State<YourFlixApp> {
       child: MaterialApp(
         navigatorKey: SmokeRunner.navigatorKey,
         builder: (context, child) => RepaintBoundary(key: SmokeRunner.boundaryKey, child: child),
-        title: 'YourFlix',
+        title: 'Solacium',
         debugShowCheckedModeBanner: false,
         theme: YF.theme(),
         home: _showWelcome ? WelcomePage(onDone: () => setState(() => _showWelcome = false)) : const HomePage(),

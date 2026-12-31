@@ -23,7 +23,7 @@ class PlayerPage extends StatefulWidget {
 
 class _PlayerPageState extends State<PlayerPage> {
   // libass renders subtitles inside mpv, so ASS/SSA styling is kept.
-  final player = Player(configuration: const PlayerConfiguration(libass: true, title: 'YourFlix'));
+  final player = Player(configuration: const PlayerConfiguration(libass: true, title: 'Solacium'));
   late final controller = VideoController(player);
   late Library _lib;
 

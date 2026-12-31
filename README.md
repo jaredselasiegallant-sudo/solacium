@@ -1,18 +1,19 @@
-# YourFlix
+# Solacium
 
+Solacium is a fork of [YourFlix](https://github.com/itsfoss/yourflix) by It’s FOSS.
 A media server style interface for the movies and TV shows already on your computer, without the media server.
 
-![YourFlix home screen](docs/screenshots/home.jpg)
+![Solacium home screen](docs/screenshots/home.jpg)
 
-## Why YourFlix
+## Why Solacium
 
 Jellyfin, Plex and Emby give your video collection a lovely interface with posters, summaries and "continue watching". But they're servers. You install them, keep them running, set up users and libraries, and open a browser or a client app to watch.
 
 That makes sense if you stream to your TV and phone from a homelab. Not everyone wants that. Sometimes you just want to enjoy the movies and shows sitting on your own disk.
 
-YourFlix is a regular desktop app. Point it at your folders and it shows your collection with posters, cast and ratings, and plays videos right inside the app. There's no server, no account, and nothing running in the background once you close it.
+Solacium is a regular desktop app. Point it at your folders and it shows your collection with posters, cast and ratings, and plays videos right inside the app. There's no server, no account, and nothing running in the background once you close it.
 
-> YourFlix is in early development. It's made for Linux first, and there's an experimental Windows build.
+> Solacium is in early development. It's made for Linux first, and there's an experimental Windows build.
 
 ## Features
 
@@ -24,7 +25,7 @@ YourFlix is a regular desktop app. Point it at your folders and it shows your co
 - Optional IMDb data (plots and IMDb ratings) with your own free key
 - Browse your movies and TV shows by genre
 - Fix Match when a title is detected wrongly
-- See how much disk space YourFlix's cache and data use, in Settings
+- See how much disk space Solacium's cache and data use, in Settings
 - Continue Watching, resume where you left off, and next-episode autoplay
 - Works offline once your library is loaded: details and images are cached on your computer
 - Built-in player using libmpv, with hardware decoding and support for almost any format
@@ -47,9 +48,9 @@ TV shows list their episodes with thumbnails, summaries and what you've already 
 
 ![Episode list](docs/screenshots/episodes.jpg)
 
-## Installing
+## Installing upstream YourFlix
 
-Download the latest version from the [Releases page](https://github.com/itsfoss/yourflix/releases).
+These downloads install the original YourFlix. To run Solacium, [build from source](docs/building.md). Download upstream releases from the [Releases page](https://github.com/itsfoss/yourflix/releases).
 
 ### Ubuntu, Debian and their derivatives
 
@@ -114,15 +115,15 @@ No. Release builds include a built-in key, so posters and details work out of th
 
 Yes, with your own free key from OMDb, since IMDb doesn't give keys to individuals. IMDb data has no backdrops, cast photos or episode thumbnails. [How to set up IMDb](docs/imdb.md).
 
-### Does YourFlix need an internet connection?
+### Does Solacium need an internet connection?
 
 Only to fetch details for new titles and to watch trailers. Details and images are cached on your computer, so your library works offline. [More on where things are stored](docs/storage.md).
 
 ### How do I get updates?
 
-YourFlix checks for new versions once a day and tells you when one is out, with a link to download it. Automatic updates through Software Updater are coming for the `.deb`. [More on getting updates](docs/updates.md).
+Solacium checks for new versions once a day and tells you when one is out, with a link to download it. Automatic updates through Software Updater are coming for the `.deb`. [More on getting updates](docs/updates.md).
 
-### Where does YourFlix keep its data, and how much space does it use?
+### Where does Solacium keep its data, and how much space does it use?
 
 Settings go in `~/.config/yourflix`, your library in `~/.local/share/yourflix` and images in `~/.cache/yourflix`. Windows uses different folders. Settings -> Storage shows how much space each takes. [More on where things are stored](docs/storage.md).
 

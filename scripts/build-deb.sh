@@ -73,7 +73,7 @@ install -m 644 LICENSE "$ROOT/usr/share/doc/$PKG/copyright"
 cat > "$ROOT/usr/share/applications/$APP_ID.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=YourFlix
+Name=Solacium
 Comment=Watch your movie and TV library
 Exec=/opt/$PKG/$PKG
 Icon=$APP_ID
@@ -136,7 +136,7 @@ Section: video
 Priority: optional
 Homepage: https://github.com/itsfoss/yourflix
 Description: Netflix-style player for your local movie and TV library
- Point YourFlix at your folders and it shows your movies and TV shows with
+ Point Solacium at your folders and it shows your movies and TV shows with
  posters, summaries, cast and ratings from TMDB. Videos play inside the app,
  powered by mpv. No media server, no account.
 EOF

@@ -25,7 +25,7 @@ class SettingsPage extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 760),
           child: ListView(padding: const EdgeInsets.all(24), children: [
             const _Section('Libraries'),
-            const Text('Folders YourFlix scans for movies and TV shows.', style: TextStyle(color: YF.textDim)),
+            const Text('Folders Solacium scans for movies and TV shows.', style: TextStyle(color: YF.textDim)),
             const SizedBox(height: 12),
             for (final dir in lib.config.libraries)
               Card(
@@ -121,7 +121,7 @@ class SettingsPage extends StatelessWidget {
       context: context,
       builder: (c) => AlertDialog(
         title: const Text('Remove library?'),
-        content: Text('$dir will no longer appear in YourFlix. Your files are not touched.'),
+        content: Text('$dir will no longer appear in Solacium. Your files are not touched.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Remove')),
@@ -155,7 +155,7 @@ class TmdbStatus extends StatelessWidget {
       _ when lib.tmdbKeyRejected && c.usingBuiltInTmdbKey => (
         Icons.error_outline,
         YF.accent,
-        "YourFlix's built-in key stopped working. Add your own free key below to keep getting posters and details.",
+        "Solacium's built-in key stopped working. Add your own free key below to keep getting posters and details.",
       ),
       _ when lib.tmdbKeyRejected => (
         Icons.error_outline,
@@ -166,13 +166,13 @@ class TmdbStatus extends StatelessWidget {
         Icons.check_circle,
         Colors.greenAccent,
         c.usingBuiltInTmdbKey
-            ? "IMDb is your source right now. YourFlix's built-in TMDB key is ready if you switch back."
+            ? "IMDb is your source right now. Solacium's built-in TMDB key is ready if you switch back."
             : 'IMDb is your source right now. Your TMDB key is ready if you switch back.',
       ),
       _ when c.usingBuiltInTmdbKey => (
         Icons.check_circle,
         Colors.greenAccent,
-        "Posters, summaries, cast and ratings come from TMDB, using YourFlix's built-in key. "
+        "Posters, summaries, cast and ratings come from TMDB, using Solacium's built-in key. "
             'You can use your own key instead if you prefer.',
       ),
       _ when c.hasOwnTmdbKey => (Icons.check_circle, Colors.greenAccent, 'Using your own TMDB key.'),
@@ -180,7 +180,7 @@ class TmdbStatus extends StatelessWidget {
         Icons.info_outline,
         YF.textDim,
         'Posters, summaries, cast and ratings come from TMDB, which needs a free API key. '
-            'Without one, YourFlix shows file names only.',
+            'Without one, Solacium shows file names only.',
       ),
     };
     return Row(
@@ -287,7 +287,7 @@ class SourcePicker extends StatelessWidget {
     final c = lib.config;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const Text(
-        'Where YourFlix gets titles, posters, summaries and ratings. TMDB has the most: backdrops, cast photos '
+        'Where Solacium gets titles, posters, summaries and ratings. TMDB has the most: backdrops, cast photos '
         'and episode thumbnails too. IMDb gives you IMDb ratings and plots, with posters but no backdrops, '
         'cast photos or episode thumbnails.',
         style: TextStyle(color: YF.textDim, height: 1.5),
@@ -324,7 +324,7 @@ class SourcePicker extends StatelessWidget {
         builder: (c) => AlertDialog(
           title: Text('Switch to ${to.label}?'),
           content: Text(
-            'YourFlix will fetch details for your $count titles again from ${to.label}. Titles you fixed with '
+            'Solacium will fetch details for your $count titles again from ${to.label}. Titles you fixed with '
             'Fix Match keep their match.'
             '${to == MetaSource.imdb ? '\n\nFree OMDb keys allow 1,000 requests a day. A movie takes one request, '
                 'a TV show one more per season.' : ''}',
@@ -403,7 +403,7 @@ class ImdbStatus extends StatelessWidget {
       _ => (
           Icons.info_outline,
           YF.textDim,
-          "Optional. IMDb doesn't give out API keys, so YourFlix gets IMDb data through OMDb, "
+          "Optional. IMDb doesn't give out API keys, so Solacium gets IMDb data through OMDb, "
               'an independent service with free keys.'
         ),
     };
@@ -440,7 +440,7 @@ class OmdbKeyGuide extends StatelessWidget {
   }
 }
 
-/// Disk space used by YourFlix's own files, measured in the background when Settings opens.
+/// Disk space used by Solacium's own files, measured in the background when Settings opens.
 class StorageSection extends StatefulWidget {
   const StorageSection({super.key});
 
@@ -463,7 +463,7 @@ class _StorageSectionState extends State<StorageSection> {
         if (u == null) return const Text('Measuring…', style: TextStyle(color: YF.textDim));
         String f(int b) => StorageUsage.format(b);
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('YourFlix uses ${f(u.totalBytes)} on this computer. Your video files are not counted.',
+          Text('Solacium uses ${f(u.totalBytes)} on this computer. Your video files are not counted.',
               style: const TextStyle(color: YF.textDim, height: 1.5)),
           const SizedBox(height: 10),
           _row('Posters and images', '${f(u.imageBytes)} · ${u.imageCount} files', AppPaths.imageCacheDir),
@@ -509,7 +509,7 @@ class _UpdatesSectionState extends State<UpdatesSection> {
       _result = latest == null
           ? "Couldn't reach GitHub. Check your internet connection and try again."
           : Updates.isNewer(latest, Updates.currentVersion)
-              ? 'YourFlix $latest is available. ${_howTo()}'
+              ? 'Upstream YourFlix $latest is available. ${_howTo()}'
               : "You're on the latest version.";
     });
   }
@@ -530,9 +530,9 @@ class _UpdatesSectionState extends State<UpdatesSection> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(
         viaApt
-            ? 'You have YourFlix ${Updates.currentVersion}. New versions arrive through Software Updater, '
+            ? 'You have Solacium ${Updates.currentVersion}. New versions arrive through Software Updater, '
                 'like your other apps.'
-            : 'You have YourFlix ${Updates.currentVersion}.',
+            : 'You have Solacium ${Updates.currentVersion}.',
         style: dim,
       ),
       SwitchListTile(
@@ -541,7 +541,7 @@ class _UpdatesSectionState extends State<UpdatesSection> {
         onChanged: lib.setCheckUpdates,
         title: const Text('Tell me when a new version is out'),
         subtitle: const Text(
-          'Once a day, YourFlix asks GitHub for the latest version number. Nothing else is sent, '
+          'Once a day, Solacium asks GitHub for the latest version number. Nothing else is sent, '
           'and nothing is downloaded.',
           style: TextStyle(color: YF.textDim, fontSize: 13),
         ),
@@ -569,7 +569,7 @@ class _UpdatesSectionState extends State<UpdatesSection> {
   }
 }
 
-/// Who makes YourFlix, where to report bugs, and data credits.
+/// Who makes Solacium, where to report bugs, and data credits.
 class AboutSection extends StatelessWidget {
   const AboutSection({super.key});
 
@@ -585,20 +585,20 @@ class AboutSection extends StatelessWidget {
     const body = TextStyle(color: YF.textDim, height: 1.6);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text.rich(TextSpan(children: [
-        const TextSpan(text: 'An open source software developed by '),
+        const TextSpan(text: 'Solacium is a fork of YourFlix by '),
         _link("It's FOSS", homepage),
         const TextSpan(text: '.'),
       ]), style: const TextStyle(height: 1.6)),
       const SizedBox(height: 6),
       Text.rich(TextSpan(children: [
-        const TextSpan(text: 'Report bug or request features via our '),
+        const TextSpan(text: 'Contact the original YourFlix team via their '),
         _link('GitHub repo', issues),
         const TextSpan(text: ' or '),
         _link('contact form', contact),
         const TextSpan(text: '.'),
       ]), style: body),
       const SizedBox(height: 6),
-      const Text('YourFlix is free. If you enjoy it, you can support our work with a donation.', style: body),
+      const Text('You can support the original YourFlix developers with a donation.', style: body),
       const SizedBox(height: 12),
       OutlinedButton.icon(
         onPressed: () => launchUrl(Uri.parse(donate)),
@@ -651,7 +651,7 @@ class OmdbKeyForm extends StatelessWidget {
       test: (key) => Omdb(key).validate(),
       save: lib.setOmdbKey,
       okMessage: 'Key works. You can now pick IMDb as the source above.',
-      removedMessage: 'Key removed. YourFlix uses TMDB.',
+      removedMessage: 'Key removed. Solacium uses TMDB.',
       service: 'OMDb',
     );
   }

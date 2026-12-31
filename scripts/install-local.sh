@@ -18,7 +18,7 @@ OLD_FILES=("$PREFIX/share/applications/$OLD_APP_ID.desktop" "$PREFIX/share/icons
 
 if [[ "${1:-}" == "--uninstall" ]]; then
   rm -rf "$OPT" "$BIN" "$DESKTOP" "$ICON" "${OLD_FILES[@]}"
-  echo "YourFlix removed. Your settings and library in ~/.config/yourflix and ~/.local/share/yourflix are kept."
+  echo "Solacium removed. Your settings and library in ~/.config/yourflix and ~/.local/share/yourflix are kept."
   exit 0
 fi
 
@@ -35,7 +35,7 @@ cp linux/$APP_ID.svg "$ICON"
 cat > "$DESKTOP" <<EOF
 [Desktop Entry]
 Type=Application
-Name=YourFlix
+Name=Solacium
 Comment=Watch your movie and TV library
 Exec=$OPT/yourflix
 Icon=$APP_ID

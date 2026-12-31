@@ -1,11 +1,11 @@
-; Windows installer for YourFlix, built by scripts/build-windows.ps1.
+; Windows installer for Solacium, built by scripts/build-windows.ps1.
 ; Installs for the current user only, so it never asks for administrator rights.
 ; AppVersion is passed in with /DAppVersion=x.y.z.
 
 [Setup]
-; Identifies YourFlix to Windows across versions. Never change it.
+; Identifies Solacium to Windows across versions. Never change it.
 AppId={{8E3B7A52-4C1D-4F6A-9B0E-2D5F71C9A4E3}
-AppName=YourFlix
+AppName=Solacium
 AppVersion={#AppVersion}
 AppPublisher=It's FOSS
 AppPublisherURL=https://itsfoss.com/
@@ -36,8 +36,8 @@ Type: filesandordirs; Name: "{app}\data"
 Source: "..\..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\YourFlix"; Filename: "{app}\yourflix.exe"
-Name: "{autodesktop}\YourFlix"; Filename: "{app}\yourflix.exe"; Tasks: desktopicon
+Name: "{autoprograms}\Solacium"; Filename: "{app}\yourflix.exe"
+Name: "{autodesktop}\Solacium"; Filename: "{app}\yourflix.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\yourflix.exe"; Description: "{cm:LaunchProgram,YourFlix}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\yourflix.exe"; Description: "{cm:LaunchProgram,Solacium}"; Flags: nowait postinstall skipifsilent

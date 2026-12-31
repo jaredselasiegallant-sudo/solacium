@@ -178,7 +178,7 @@ chmod 755 "$APPDIR/AppRun"
 cat > "$APPDIR/$APP_ID.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=YourFlix
+Name=Solacium
 Comment=Watch your movie and TV library
 Exec=$PKG
 Icon=$APP_ID

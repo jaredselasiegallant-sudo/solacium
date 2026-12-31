@@ -26,7 +26,7 @@ class WelcomePage extends StatelessWidget {
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(32),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('YOURFLIX',
+                const Text('SOLACIUM',
                     style: TextStyle(color: YF.accent, fontSize: 44, fontWeight: FontWeight.w900, letterSpacing: 2)),
                 const SizedBox(height: 12),
                 const Text('Your movies. Your shows. Beautifully organised.',
@@ -39,7 +39,7 @@ class WelcomePage extends StatelessWidget {
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 10),
                 const Text(
-                  'YourFlix gets posters, summaries, cast and ratings from TMDB, a free community movie database. '
+                  'Solacium gets posters, summaries, cast and ratings from TMDB, a free community movie database. '
                   'It needs a free API key, which takes about five minutes to get:',
                   style: TextStyle(color: YF.textDim, height: 1.5),
                 ),

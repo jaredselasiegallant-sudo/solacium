@@ -28,7 +28,7 @@ class _GenresPageState extends State<GenresPage> {
       appBar: AppBar(title: const Text('Genres'), backgroundColor: YF.background),
       body: genres.isEmpty
           ? const Center(
-              child: Text('Genres appear here once YourFlix has details for your titles.',
+              child: Text('Genres appear here once Solacium has details for your titles.',
                   style: TextStyle(color: YF.textDim)))
           : CustomScrollView(
               // Start at the top again when another genre is picked.

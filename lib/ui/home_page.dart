@@ -156,7 +156,7 @@ class _HomePageState extends State<HomePage> {
             : null,
       ),
       child: Row(children: [
-        const Text('YOURFLIX',
+        const Text('SOLACIUM',
             style: TextStyle(color: YF.accent, fontSize: 28, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
         const Spacer(),
         AnimatedContainer(
@@ -383,7 +383,7 @@ class _EmptyLibrary extends StatelessWidget {
           const Text('Add your first library', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
           const SizedBox(height: 10),
           const Text(
-            'Pick a folder with your movies or TV shows. YourFlix scans it, fetches posters and details, and keeps everything on this computer.',
+            'Pick a folder with your movies or TV shows. Solacium scans it, fetches posters and details, and keeps everything on this computer.',
             textAlign: TextAlign.center,
             style: TextStyle(color: YF.textDim, height: 1.5),
           ),
@@ -464,7 +464,7 @@ class _TmdbBanner extends StatelessWidget {
   }
 }
 
-/// "A new version is out", with how to get it for the way YourFlix was installed.
+/// "A new version is out", with how to get it for the way Solacium was installed.
 class _UpdateBanner extends StatelessWidget {
   final String version;
   final VoidCallback onSkip;
@@ -499,7 +499,7 @@ class _UpdateBanner extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('YourFlix $version is available', style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text('Upstream YourFlix $version is available', style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
                 Text('You have ${Updates.currentVersion}. ${howTo(kind)}',
                     style: const TextStyle(color: YF.textDim, height: 1.4)),

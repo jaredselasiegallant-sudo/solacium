@@ -52,14 +52,14 @@ ICON="$PREFIX/share/icons/hicolor/scalable/apps/$APP_ID.svg"
 
 if [[ "${1:-}" == "--uninstall" ]]; then
   rm -rf "$OPT" "$BIN" "$DESKTOP" "$ICON"
-  echo "YourFlix removed. Your settings and library in ~/.config/yourflix and ~/.local/share/yourflix are kept."
+  echo "Solacium removed. Your settings and library in ~/.config/yourflix and ~/.local/share/yourflix are kept."
   exit 0
 fi
 
 # Read the whole list first: with pipefail, grep -q exiting early would fail the pipe.
 libs=$(ldconfig -p 2>/dev/null || /sbin/ldconfig -p 2>/dev/null || true)
 if [[ "$libs" != *libmpv.so.2* ]]; then
-  echo "Warning: libmpv was not found. YourFlix needs it to play videos." >&2
+  echo "Warning: libmpv was not found. Solacium needs it to play videos." >&2
   echo "Install mpv from your distribution's packages; it includes libmpv." >&2
 fi
 
@@ -73,7 +73,7 @@ cp "$APP_ID.svg" "$ICON"
 cat > "$DESKTOP" <<DESKTOP_EOF
 [Desktop Entry]
 Type=Application
-Name=YourFlix
+Name=Solacium
 Comment=Watch your movie and TV library
 Exec=$OPT/yourflix
 Icon=$APP_ID
@@ -86,7 +86,7 @@ DESKTOP_EOF
 update-desktop-database "$PREFIX/share/applications" 2>/dev/null || true
 gtk-update-icon-cache -q "$PREFIX/share/icons/hicolor" 2>/dev/null || true
 
-echo "Installed. Start YourFlix from your app menu, or run: $OPT/yourflix"
+echo "Installed. Start Solacium from your app menu, or run: $OPT/yourflix"
 EOF
 chmod 755 "$ROOT/install.sh"
 
