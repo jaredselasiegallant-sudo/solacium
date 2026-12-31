@@ -202,7 +202,7 @@ if (( appdir_only )); then exit 0; fi
 
 # An AppImage is the runtime followed by a squashfs image of the AppDir.
 mkdir -p dist
-OUT="dist/YourFlix-$VERSION-x86_64.AppImage"
+OUT="dist/Solacium-$VERSION-x86_64.AppImage"
 SQUASHFS=build/appimage/app.squashfs
 rm -f "$SQUASHFS"
 mksquashfs "$APPDIR" "$SQUASHFS" -root-owned -noappend -no-progress -quiet -comp zstd -Xcompression-level 19 -b 1M

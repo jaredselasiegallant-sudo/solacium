@@ -23,7 +23,7 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 OutputDir=..\..\dist
-OutputBaseFilename=yourflix-{#AppVersion}-windows-x64-setup
+OutputBaseFilename=Solacium-{#AppVersion}-windows-x64-setup
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked

@@ -23,7 +23,7 @@ fi
 BUNDLE=build/linux/x64/release/bundle
 [[ -x "$BUNDLE/$PKG" ]] || { echo "No release build in $BUNDLE. Run without --no-build." >&2; exit 1; }
 
-NAME="$PKG-$VERSION-linux-$ARCH"
+NAME="solacium-$VERSION-linux-$ARCH"
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 ROOT="$WORK/$NAME"

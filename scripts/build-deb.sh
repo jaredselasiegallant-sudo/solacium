@@ -142,7 +142,7 @@ Description: Netflix-style player for your local movie and TV library
 EOF
 
 mkdir -p dist
-OUT="dist/${PKG}_${DEB_VERSION}_${ARCH}.deb"
+OUT="dist/solacium_${DEB_VERSION}_${ARCH}.deb"
 fakeroot dpkg-deb --build --root-owner-group -Zxz "$ROOT" "$OUT" >/dev/null
 
 echo "Built $OUT ($(du -h "$OUT" | cut -f1))"

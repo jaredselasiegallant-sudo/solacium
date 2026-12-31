@@ -1,6 +1,6 @@
 # Build a Windows release and package it in dist\:
-#   yourflix-X.Y.Z-windows-x64-setup.exe   installer (needs Inno Setup 6.3 or newer)
-#   yourflix-X.Y.Z-windows-x64.zip         portable copy
+#   Solacium-X.Y.Z-windows-x64-setup.exe   installer (needs Inno Setup 6.3 or newer)
+#   Solacium-X.Y.Z-windows-x64.zip         portable copy
 #
 # Like flutter-build.sh, the built-in TMDB key comes from $env:YOURFLIX_TMDB_KEY
 # or a .tmdb-key file in the project root.
@@ -32,7 +32,7 @@ foreach ($dll in 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll') {
 Copy-Item LICENSE (Join-Path $release 'LICENSE.txt')
 
 New-Item -ItemType Directory -Force dist | Out-Null
-Compress-Archive -Path "$release\*" -DestinationPath "dist\yourflix-$version-windows-x64.zip" -Force
+Compress-Archive -Path "$release\*" -DestinationPath "dist\Solacium-$version-windows-x64.zip" -Force
 
 $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
 if (-not $iscc) { $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe' }

@@ -77,7 +77,7 @@ Download Solacium packages from this repository's [Releases page](https://github
 Download the `.deb` file and install it:
 
 ```bash
-sudo apt install ./yourflix_*_amd64.deb
+sudo apt install ./solacium_*_amd64.deb
 ```
 
 It works on Ubuntu 24.04 and newer, Debian 13 and newer, and distributions based on them, like Linux Mint 22 and Pop!_OS 24.04. Solacium then shows up in your app menu. If the package did not configure the APT repository, install newer `.deb` files from the Releases page.
@@ -87,8 +87,8 @@ It works on Ubuntu 24.04 and newer, Debian 13 and newer, and distributions based
 The AppImage is a single file with everything needed to play videos, so there's nothing else to install. Download it, make it executable and run it:
 
 ```bash
-chmod +x YourFlix-*-x86_64.AppImage
-./YourFlix-*-x86_64.AppImage
+chmod +x Solacium-*-x86_64.AppImage
+./Solacium-*-x86_64.AppImage
 ```
 
 It needs glibc 2.38 or newer, which means Ubuntu 24.04, Debian 13, Fedora 39 or anything more recent. If it complains about FUSE, add `--appimage-extract-and-run` to the command. To update, download the new file and delete the old one.
@@ -98,8 +98,8 @@ It needs glibc 2.38 or newer, which means Ubuntu 24.04, Debian 13, Fedora 39 or 
 Download the `.tar.xz` file. This Solacium build uses your system's mpv library to play videos, so install mpv from your distribution's packages first. Then extract the archive and run the installer:
 
 ```bash
-tar -xJf yourflix-*-linux-x64.tar.xz
-cd yourflix-*-linux-x64
+tar -xJf solacium-*-linux-x64.tar.xz
+cd solacium-*-linux-x64
 ./install.sh
 ```
 
@@ -107,7 +107,7 @@ This installs Solacium in your home directory with an app menu entry, no root ne
 
 ### Windows (experimental)
 
-Download the `-windows-x64-setup.exe` installer, or the `.zip` for a portable copy. You don't need to install mpv.
+Download `Solacium-*-windows-x64-setup.exe`, or `Solacium-*-windows-x64.zip` for a portable copy. You don't need to install mpv.
 
 The Windows build is experimental. The installer isn't signed, so Windows SmartScreen warns you about it: click **More info**, then **Run anyway**. If something doesn't work, please [open an issue](https://github.com/jaredselasiegallant-sudo/solacium/issues).
 
